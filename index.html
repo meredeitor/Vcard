@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VCard | Hermenegildo Pérez</title>
+  <meta name="theme-color" content="#2563eb" />
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#0f172a;
+      --card:#0b1220cc;
+      --stroke:#ffffff1a;
+      --txt:#e5e7eb;
+      --muted:#9ca3af;
+      --brand:#60a5fa;
+      --brand2:#22c55e;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial;
+      color:var(--txt);
+      background:
+        radial-gradient(1100px 600px at 15% 10%, #2563eb55, transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, #22c55e33, transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, #a855f733, transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{width:min(980px,100%);}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      background: linear-gradient(180deg, #0b1220ee, #0b1220bb);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: conic-gradient(from 180deg at 50% 50%, #60a5fa55, #22c55e55, #a855f755, #60a5fa55);
+      filter: blur(18px);
+      opacity:.45;
+      z-index:0;
+    }
+    .card > *{position:relative; z-index:1;}
+
+    .hero{
+      display:flex;
+      gap:18px;
+      padding:22px;
+      align-items:center;
+    }
+    .avatar{
+      width:92px; height:92px;
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg,#2563eb, #22c55e);
+      padding:3px;
+      flex:none;
+    }
+    .avatar > img{
+      width:100%; height:100%;
+      border-radius: 18px;
+      object-fit: cover;
+      background:#111827;
+      display:block;
+    }
+    .name{font-size:26px; font-weight:750; letter-spacing:.2px;}
+    .role{margin-top:4px; color:var(--muted); font-size:14px;}
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+    .chip{
+      border:1px solid var(--stroke);
+      background:#ffffff0d;
+      padding:6px 10px;
+      border-radius: 999px;
+      font-size:12px;
+      color:#d1d5db;
+    }
+    .chip b{color:#fff; font-weight:650;}
+
+    .section{padding: 0 22px 22px;}
+    .row{
+      display:grid;
+      grid-template-columns: 34px 1fr;
+      gap:12px;
+      align-items:center;
+      padding:10px 12px;
+      border:1px solid var(--stroke);
+      background:#ffffff08;
+      border-radius: 16px;
+      margin-top:10px;
+    }
+    .icon{
+      width:34px; height:34px;
+      border-radius: 12px;
+      display:flex; align-items:center; justify-content:center;
+      background:#2563eb22;
+      border:1px solid #60a5fa33;
+      color:#cfe3ff;
+      font-size:16px;
+    }
+    .row small{display:block; color:var(--muted); font-size:12px; margin-bottom:2px;}
+    .row a, .row span{color:var(--txt); text-decoration:none; font-weight:600;}
+    .row a:hover{text-decoration:underline;}
+
+    .actions{display:grid; gap:10px; padding: 0 22px 22px;}
+    .btn{
+      display:flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:14px 14px;
+      border-radius: 16px;
+      font-weight:750;
+      letter-spacing:.2px;
+      border:1px solid var(--stroke);
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      color:white;
+      text-decoration:none;
+      box-shadow: 0 12px 30px #2563eb33;
+    }
+    .btn.secondary{
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      box-shadow: 0 12px 30px #22c55e22;
+    }
+    .btn.ghost{
+      background:#ffffff0b;
+      color:#e5e7eb;
+      box-shadow:none;
+    }
+
+    .side{
+      padding:18px;
+    }
+    .panel{
+      border:1px solid var(--stroke);
+      background:#ffffff08;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel-h{
+      padding:14px 16px;
+      border-bottom:1px solid var(--stroke);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .panel-h b{font-size:13px; letter-spacing:.3px;}
+    .panel-b{padding:16px; display:grid; place-items:center; gap:12px;}
+    #qrcode{padding:14px; background:white; border-radius: 18px;}
+    .hint{color:var(--muted); font-size:12px; text-align:center; line-height:1.35;}
+    .mini{display:flex; gap:10px; width:100%;}
+    .mini input{
+      width:100%;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--stroke);
+      background:#0b1220aa;
+      color:var(--txt);
+      outline:none;
+    }
+    .mini button{
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--stroke);
+      background:#ffffff10;
+      color:var(--txt);
+      font-weight:700;
+      cursor:pointer;
+    }
+    .mini button:hover{background:#ffffff18;}
+
+    .footer{
+      margin-top:14px;
+      color:#9ca3af;
+      font-size:12px;
+      text-align:center;
+      opacity:.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="grid">
+      <!-- Tarjeta -->
+      <section class="card">
+        <div class="hero">
+          <div class="avatar">
+            <!-- Pon tu foto en /img/foto.jpg o cambia el src aquí -->
+            <img id="photo" src="img/foto.png" alt="Foto" onerror="this.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'400\'><defs><linearGradient id=\'g\' x1=\'0\' x2=\'1\' y1=\'0\' y2=\'1\'><stop stop-color=\'%232563eb\'/><stop offset=\'1\' stop-color=\'%2322c55e\'/></linearGradient></defs><rect width=\'100%\' height=\'100%\' rx=\'40\' fill=\'url(%23g)\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Segoe UI,Arial\' font-size=\'150\' fill=\'white\'>HP</text></svg>');" />
+          </div>
+          <div>
+            <div class="name" id="fullName">Hermenegildo Pérez Macías</div>
+            <div class="role"><span id="title">Gerente de SGI</span> · <span id="company">Botas Caborca S.A. de C.V.</span></div>
+            <div class="chips">
+              <div class="chip">📍 <b id="city">León, Gto.</b></div>
+              <div class="chip">🏢 <b id="dept">Sistema de Gestión Integral</b></div>
+              <div class="chip">🌐 <b id="website">caborca.com.mx</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="row">
+            <div class="icon">📧</div>
+            <div>
+              <small>Email</small>
+              <a id="emailLink" href="mailto:hperez@caborca.com.mx">hperez@caborca.com.mx</a>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon">📞</div>
+            <div>
+              <small>Teléfono</small>
+              <a id="phoneLink" href="tel:+524776717074">+52 477 671 7074</a>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon">💬</div>
+            <div>
+              <small>WhatsApp</small>
+              <a id="waLink" target="_blank" rel="noopener" href="https://wa.me/524776717074">Abrir chat</a>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon">🔗</div>
+            <div>
+              <small>LinkedIn / Sitio</small>
+              <a id="socialLink" target="_blank" rel="noopener" href="https://caborcaboots.com/">https://caborcaboots.com/</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" id="downloadBtn" download="Hermenegildo-Perez.vcf" href="#">📇 Guardar contacto (.VCF)</a>
+          <a class="btn secondary" id="shareBtn" href="#">✨ Compartir</a>
+          <a class="btn ghost" id="copyBtn" href="#">📋 Copiar datos</a>
+        </div>
+      </section>
+
+      <!-- QR -->
+      <aside class="side">
+        <div class="panel">
+          <div class="panel-h">
+            <b>📱 Escanea y abre mi vCard</b>
+            <span style="color:var(--muted);font-size:12px">QR auto</span>
+          </div>
+          <div class="panel-b">
+            <div id="qrcode" aria-label="Código QR"></div>
+            <div class="hint">
+              Este QR abre <b>esta página</b>. Desde aquí podrán guardar tu contacto en 1 toque.
+            </div>
+            <div class="mini">
+              <input id="urlBox" readonly />
+              <button id="copyUrl">Copiar URL</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer">Tip: Comparte el enlace con el QR.</div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- QRCode.js (liviano). Si prefieres sin CDN, te paso el archivo para embebido. -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    // ========= CONFIGURA AQUÍ TUS DATOS =========
+    const CONTACT = {
+      firstName: 'Hermenegildo',
+      lastName: 'Pérez Macías',
+      title: 'Gerente de SGI',
+      company: 'Botas Caborca S.A. de C.V.',
+      department: 'Sistema de Gestión Integral',
+      email: 'hperez@caborca.com.mx',
+      phone: '+52 477 671 7074',
+      phoneE164: '+524776717074',
+      whatsappE164: '524776717074',
+      city: 'León, Gto.',
+      website: 'https://caborcaboots.com/',
+      notes: 'Contacto directo (clientes y proveedores).',
+      photoUrl: 'img/foto.png' // opcional
+    };
+
+    // ========= Pintar UI =========
+    const fullName = `${CONTACT.firstName} ${CONTACT.lastName}`;
+    document.getElementById('fullName').textContent = fullName;
+    document.getElementById('title').textContent = CONTACT.title;
+    document.getElementById('company').textContent = CONTACT.company;
+    document.getElementById('dept').textContent = CONTACT.department;
+    document.getElementById('city').textContent = CONTACT.city;
+    document.getElementById('website').textContent = new URL(CONTACT.website).host;
+
+    const emailLink = document.getElementById('emailLink');
+    emailLink.textContent = CONTACT.email;
+    emailLink.href = `mailto:${CONTACT.email}`;
+
+    const phoneLink = document.getElementById('phoneLink');
+    phoneLink.textContent = CONTACT.phone;
+    phoneLink.href = `tel:${CONTACT.phoneE164}`;
+
+    const waLink = document.getElementById('waLink');
+    waLink.href = `https://wa.me/${CONTACT.whatsappE164}`;
+
+    const socialLink = document.getElementById('socialLink');
+    socialLink.textContent = CONTACT.website;
+    socialLink.href = CONTACT.website;
+
+    if (CONTACT.photoUrl) {
+      const img = document.getElementById('photo');
+      img.src = CONTACT.photoUrl;
+    }
+
+    // ========= Generar VCF =========
+    function buildVcf(c){
+      // vCard 3.0 es lo más compatible
+      const lines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `N:${c.lastName};${c.firstName};;;`,
+        `FN:${c.firstName} ${c.lastName}`,
+        `ORG:${c.company}`,
+        `TITLE:${c.title}`,
+        c.department ? `DEPARTMENT:${c.department}` : '',
+        `TEL;TYPE=CELL,VOICE:${c.phoneE164}`,
+        `EMAIL;TYPE=INTERNET:${c.email}`,
+        c.website ? `URL:${c.website}` : '',
+        c.city ? `ADR;TYPE=WORK:;;;;${c.city};;;` : '',
+        c.notes ? `NOTE:${c.notes}` : '',
+        'END:VCARD'
+      ].filter(Boolean);
+      return lines.join('\n');
+    }
+
+    const vcfText = buildVcf(CONTACT);
+    const vcfBlob = new Blob([vcfText], {type: 'text/vcard;charset=utf-8'});
+    const vcfUrl = URL.createObjectURL(vcfBlob);
+    const downloadBtn = document.getElementById('downloadBtn');
+    downloadBtn.href = vcfUrl;
+
+    // ========= Compartir =========
+    document.getElementById('shareBtn').addEventListener('click', async (e)=>{
+      e.preventDefault();
+      const shareData = {
+        title: `Contacto: ${fullName}`,
+        text: `Guarda mi contacto: ${fullName}`,
+        url: location.href
+      };
+      try{
+        if (navigator.share) await navigator.share(shareData);
+        else alert('Tu navegador no soporta compartir. Copia la URL de abajo.');
+      }catch(err){ /* usuario canceló */ }
+    });
+
+    // ========= Copiar datos =========
+    document.getElementById('copyBtn').addEventListener('click', async (e)=>{
+      e.preventDefault();
+      const txt = `${fullName}\n${CONTACT.title} · ${CONTACT.company}\n${CONTACT.email}\n${CONTACT.phone}\n${CONTACT.website}`;
+      try{ await navigator.clipboard.writeText(txt); alert('✅ Copiado'); }
+      catch{ prompt('Copia manual:', txt); }
+    });
+
+    // ========= QR (abre esta página) =========
+    const url = location.href;
+    document.getElementById('urlBox').value = url;
+    document.getElementById('copyUrl').addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText(url); }
+      catch{ /* ignore */ }
+    });
+
+    const qr = new QRCode(document.getElementById('qrcode'), {
+      text: url,
+      width: 220,
+      height: 220,
+      colorDark: '#0b1020',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
